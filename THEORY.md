@@ -1,6 +1,6 @@
 # Block Diagram
 
-![](![image](https://user-images.githubusercontent.com/69910514/92589881-e221ed80-f2b8-11ea-8e0c-f805f7dabe20.png))
+(![image](https://user-images.githubusercontent.com/69910514/92589881-e221ed80-f2b8-11ea-8e0c-f805f7dabe20.png))
 
 # Theoretical Background
 •	I2C communication is the short form for inter-integrated circuits.
