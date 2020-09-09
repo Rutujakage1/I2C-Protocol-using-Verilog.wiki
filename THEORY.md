@@ -3,11 +3,11 @@
 ![image](https://user-images.githubusercontent.com/69910514/92589881-e221ed80-f2b8-11ea-8e0c-f805f7dabe20.png)
 
 # Theoretical Background
-•	I2C communication is the short form for inter-integrated circuits.
-•	I2C protocol is a simple two wire line protocol which is used to transfer data from one device to another device. I2C Bus (Interface wires) consists of just two wires and are named as Serial Clock Line (SCL) and Serial Data Line (SDA).
-•	 I2C is simple, bidirectional, half Duplex protocol. 
-•	This Serial Communication Protocol is developed by Philips Semiconductor (NXP Semiconductors). 
-•	This is a type of synchronous serial communication protocol. It means that data bits are transferred one by one at regular intervals of time set by a reference clock line. 
+* I2C communication is the short form for inter-integrated circuits.
+*I2C protocol is a simple two wire line protocol which is used to transfer data from one device to another device. I2C Bus (Interface wires) consists of just two wires and are named as Serial Clock Line (SCL) and Serial Data Line (SDA).
+*I2C is simple, bidirectional, half Duplex protocol. 
+*This Serial Communication Protocol is developed by Philips Semiconductor (NXP Semiconductors). 
+*This is a type of synchronous serial communication protocol. It means that data bits are transferred one by one at regular intervals of time set by a reference clock line. 
 
 ## Master and Slave Devices
 The devices connected to the I2C bus are categorized as either masters or slaves. Each  slave device has a 7-bit address that needs to be unique on the bus.  When a master device wants to transfer data to or from a slave device, it specifies this particular slave device address on the SDA line and then proceeds with the transfer. So effectively communication takes place between the master device and a particular slave device.
