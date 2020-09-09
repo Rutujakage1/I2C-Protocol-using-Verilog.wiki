@@ -1,6 +1,6 @@
 # Block Diagram
 
-(![image](https://user-images.githubusercontent.com/69910514/92589881-e221ed80-f2b8-11ea-8e0c-f805f7dabe20.png))
+![image](https://user-images.githubusercontent.com/69910514/92589881-e221ed80-f2b8-11ea-8e0c-f805f7dabe20.png)
 
 # Theoretical Background
 •	I2C communication is the short form for inter-integrated circuits.
@@ -12,7 +12,7 @@
 ## Master and Slave Devices
 The devices connected to the I2C bus are categorized as either masters or slaves. Each  slave device has a 7-bit address that needs to be unique on the bus.  When a master device wants to transfer data to or from a slave device, it specifies this particular slave device address on the SDA line and then proceeds with the transfer. So effectively communication takes place between the master device and a particular slave device.
 
-![]( ![image](https://user-images.githubusercontent.com/69910514/92590094-3f1da380-f2b9-11ea-8729-d2e5e706f40a.png))
+ ![image](https://user-images.githubusercontent.com/69910514/92590094-3f1da380-f2b9-11ea-8729-d2e5e706f40a.png)
 
 •	In normal state both lines (SCL and SDA) are high.
 •	The communication is initiated by the master device. 
@@ -22,4 +22,4 @@ The devices connected to the I2C bus are categorized as either masters or slaves
 •	Once all bytes are read or written the master device generates Stop condition .
 •	This signals to other devices on the bus that the communication has ended and another device may use the bus.
 
-![](![image](https://user-images.githubusercontent.com/69910514/92590162-5f4d6280-f2b9-11ea-9b5c-7a260847ddd3.png))
+![image](https://user-images.githubusercontent.com/69910514/92590162-5f4d6280-f2b9-11ea-9b5c-7a260847ddd3.png)
