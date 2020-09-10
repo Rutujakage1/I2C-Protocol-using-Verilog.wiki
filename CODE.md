@@ -286,22 +286,19 @@ module test12c;<br>
 	reg clk;<br>
         // Outputs<br>
 	wire scl;<br>
-
-	// Bidirs<br>
+        // Bidirs<br>
 	wire sda;<br>
-
-	// Instantiate the Unit Under Test (UUT)<br>
+        // Instantiate the Unit Under Test (UUT)<br>
 	Master uut (<br>
 		.sda(sda),<br> 
 		.scl(scl), <br>
 		.clk(clk)<br>
 	);<br>
-
-	initial begin<br>
+        initial 
+        begin<br>
 		// Initialize Inputs<br>
 		clk = 0;<br>
-
-	end<br>
+        end<br>
 always #1 clk =( ~clk);<br>
       
 endmodule<br>
