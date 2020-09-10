@@ -13,6 +13,7 @@ module SLAVE(<br>
     inout sda, <br>                                     //*The SDA has to be an inout line *//
     input scl<br>
     );<br>
+
 parameter [6:0] address = 7'b1101001;<br>
 reg [7:0] temp = 8'bx;<br>
 reg [6:0] s_add;<br>
@@ -22,51 +23,61 @@ reg[7:0] array2[0:75];<br>
 reg ack;<br>
 reg scl2;<br>
 reg [7:0]x;<br>
+
 initial begin<br>
 scl2 <= 0;<br>
 x = 0;<br>
 array[74] = 8'b00011101;<br>
 end<br>
+
 always @(negedge scl)<br>
 begin<br>
 	ack <= sda;<br>
 #1 forever #2 scl2 = !scl2;<br>
 end<br>
+
 reg alpha = 0;<br>
 reg direction = 0;<br>
 integer n = 1;<br>
 assign sda = direction?alpha:1'bz;<br>
+
 always @(negedge sda)<br>
 begin<br>
    if(scl == 1 && n==30)<br>
 		n = 1;<br>
 end<br>
+
 /*always @(negedge scl)begin<br>
 	ack <= 0;<br>
 	temp <= {temp,ack};<br>
 end*/<br>
+
 always @(negedge scl2)<br>
 begin<br>
-	if(n<=8)begin<br>
+	if(n<=8)
+                begin<br>
 		temp <= {temp,sda};<br>
 		n <= n + 1;<br>
 		end<br>
-	else if(n==9)<br>
+        else if(n==9)<br>
 	begin<br>
 		temp = {temp,sda};<br>
-		if(temp[7:1]===address)<br>
-		begin<br>
+		  if(temp[7:1]===address)<br>
+		   begin<br>
 			direction <= 1;<br>
 			alpha <= 1;<br>
-		end<br>
-		else<br>
-		begin<br>
+		   end<br>
+
+		  else<br>
+		  begin<br>
 			direction <= 1;<br>
 			alpha <= 0;<br>
-		end<br>
+		  end<br>
+
 		//temp <= {temp,sda};<br>
 		n <= n + 1;<br>
-	end<br>
+	 end<br>
+
 	else if(n==10)<br>
 	begin<br>
 		if (temp[7:1] !== address)<br>
@@ -74,17 +85,20 @@ begin<br>
 			direction <= 0;<br>
 			n <= 1;<br>
 			end<br>
+
 		else <br>
 		begin<br>
 			direction <= 0;<br>
 			n <= n + 1;<br>
 			end<br>
 	end<br>
+
 	else if(n>=11 && n<=17)<br>
 	begin<br>
 		s_add <= {s_add,sda};<br>
 		n <= n+1;<br>
 		end<br>
+
 	else if(n==18)<br>
 	begin<br>
 		s_add = {s_add,sda};<br>
@@ -95,12 +109,14 @@ begin<br>
 			alpha <= 0;<br>
 		n <= n + 1;<br>
 	end<br>
+
 	else if (n==19)<br>
 	begin<br>
 		alpha <= 0;<br>
 		x <= array[s_add];<br>
 		n <= n + 1;<br>
 		end<br>
+
 	else if(n>=20 && n<=28)<br>
 	begin<br>
 		//alpha <= array[s_add][7];<br>
@@ -109,12 +125,14 @@ begin<br>
 		x <= x<<1;<br>
 		n <= n + 1;<br>
 	end<br>
+
 	else if(n==29)<br>
 	begin<br>
 		direction <= 0;<br>
 	   n <= n + 1;<br>
 		//array[74] <= array2[74];<br>
 		end<br>
+
 	else<br>
 	ack = sda;<br>
 //n <= n + 1;<br>
@@ -127,79 +145,82 @@ endmodule
 
 Part 2 : Code for Master
 
-module Master(sda,scl,clk);
-inout sda;
-input clk;
-output reg scl;
-reg scl2;
-reg ack;
-reg direction;
-reg alpha;
-reg [6:0] address;
-reg [7:0] temp;
-reg [7:0] temp_reserved;
-reg rw;
-reg[6:0] register;
-reg[6:0] reg_temp;
-reg a;
-initial begin
-	a = 0;
-	rw = 1;
-	scl = 1'b1;
-	scl2 = 1'b1;
-	direction = 1;
-	address = 7'b1101001;
-	register = 7'b1001010;
-	temp = {address,rw};
-	temp_reserved = {address,rw};
-	reg_temp = register;
-	alpha = 1;
-	#5 alpha = 0;
-	fork
-	#160 alpha <= 0;
-	#160 direction <= 1;
-	#162 left_bits <= 1;
-	join
-end
-always @(posedge clk)
-begin
-	if(a==0)
-		scl <= 1;
-	else if(a==1)
-		scl <= !scl;
-end
+module Master(sda,scl,clk);<br>
+inout sda;<br>
+input clk;<br>
+output reg scl;<br>
+reg scl2;<br>
+reg ack;<br>
+reg direction;<br>
+reg alpha;<br>
+reg [6:0] address;<br>
+reg [7:0] temp;<br>
+reg [7:0] temp_reserved;<br>
+reg rw;<br>
+reg[6:0] register;<br>
+reg[6:0] reg_temp;<br>
+reg a;<br>
 
-always @(negedge sda)
-	a <= 1;
+initial begin<br>
+	a = 0;<br>
+	rw = 1;<br>
+	scl = 1'b1;<br>
+	scl2 = 1'b1;<br>
+	direction = 1;<br>
+	address = 7'b1101001;<br>
+	register = 7'b1001010;<br>
+	temp = {address,rw};<br>
+	temp_reserved = {address,rw};<br>
+	reg_temp = register;<br>
+	alpha = 1;<br>
+	#5 alpha = 0;<br>
+	fork<br>
+	#160 alpha <= 0;<br>
+	#160 direction <= 1;<br>
+	#162 left_bits <= 1;<br>
+	join<br>
+end<br>
 
-always @(negedge clk)
-begin
-	if(sda == 0 && scl == 1)
-     forever #2 scl2 <= !scl2;
-end
-always @(sda)
-begin
-	if(scl==1'b1) 
-	begin
-		scl <= 1'b1;
-	end
-end
+always @(posedge clk)<br>
+begin<br>
+	if(a==0)<br>
+		scl <= 1;<br>
+	else if(a==1)<br>
+		scl <= !scl;<br>
+end<br>
 
-integer left_bits = 1;
+always @(negedge sda)<br>
+	a <= 1;<br>
 
-always @(negedge scl2)
-begin
+always @(negedge clk)<br>
+begin<br>
+	if(sda == 0 && scl == 1)<br>
+     forever #2 scl2 <= !scl2;<br>
+end<br>
 
-if(left_bits <= 8)
- begin                                                                                   //*Sending Slave Address*//
-	alpha <= temp[7];
-	temp <= temp<<1;
-   left_bits <= left_bits + 1;
-end
+always @(sda)<br>
+begin<br>
+	if(scl==1'b1)<br> 
+	begin<br>
+		scl <= 1'b1;<br>
+	end<br>
+end<br>
 
-else if(left_bits == 9)
-begin                                                                                   //*Receive ACK bit from Slave*//
-	direction <= 0;
+integer left_bits = 1;<br>
+
+always @(negedge scl2)<br>
+begin<br>
+
+if(left_bits <= 8)<br>
+ begin  <br>                                                                                 //*Sending Slave Address*//
+	alpha <= temp[7];<br>
+	temp <= temp<<1;<br>
+   left_bits <= left_bits + 1;<br>
+end<br>
+
+else if(left_bits == 9)<br>
+begin <br>                                                                                  //*Receive ACK bit from Slave*//
+	direction <= 0;<br>
 	ack <= sda;
 	left_bits <= left_bits + 1;
 	end
