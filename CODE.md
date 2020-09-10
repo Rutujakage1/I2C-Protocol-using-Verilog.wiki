@@ -67,39 +67,33 @@ begin<br>
 			direction <= 1;<br>
 			alpha <= 1;<br>
 		   end<br>
-
-		  else<br>
+                  else<br>
 		  begin<br>
 			direction <= 1;<br>
 			alpha <= 0;<br>
 		  end<br>
-
-		//temp <= {temp,sda};<br>
+                //temp <= {temp,sda};<br>
 		n <= n + 1;<br>
 	 end<br>
-
-	else if(n==10)<br>
+        else if(n==10)<br>
 	begin<br>
 		if (temp[7:1] !== address)<br>
 		begin<br>
 			direction <= 0;<br>
 			n <= 1;<br>
 			end<br>
-
-		else <br>
+                else <br>
 		begin<br>
 			direction <= 0;<br>
 			n <= n + 1;<br>
 			end<br>
 	end<br>
-
-	else if(n>=11 && n<=17)<br>
+        else if(n>=11 && n<=17)<br>
 	begin<br>
 		s_add <= {s_add,sda};<br>
 		n <= n+1;<br>
 		end<br>
-
-	else if(n==18)<br>
+        else if(n==18)<br>
 	begin<br>
 		s_add = {s_add,sda};<br>
 		direction <= 1;<br>
@@ -109,15 +103,13 @@ begin<br>
 			alpha <= 0;<br>
 		n <= n + 1;<br>
 	end<br>
-
-	else if (n==19)<br>
+        else if (n==19)<br>
 	begin<br>
 		alpha <= 0;<br>
 		x <= array[s_add];<br>
 		n <= n + 1;<br>
 		end<br>
-
-	else if(n>=20 && n<=28)<br>
+        else if(n>=20 && n<=28)<br>
 	begin<br>
 		//alpha <= array[s_add][7];<br>
 		//array[s_add] <= array[s_add]<<1;<br>
@@ -125,15 +117,13 @@ begin<br>
 		x <= x<<1;<br>
 		n <= n + 1;<br>
 	end<br>
-
-	else if(n==29)<br>
+        else if(n==29)<br>
 	begin<br>
 		direction <= 0;<br>
 	   n <= n + 1;<br>
 		//array[74] <= array2[74];<br>
 		end<br>
-
-	else<br>
+        else<br>
 	ack = sda;<br>
 //n <= n + 1;<br>
 end<br>
@@ -141,9 +131,7 @@ end<br>
 endmodule
 
 
-##Part 2 : Code for Master
-
-Part 2 : Code for Master
+## Part 2 : Code for Master
 
 module Master(sda,scl,clk);<br>
 inout sda;<br>
@@ -212,82 +200,110 @@ always @(negedge scl2)<br>
 begin<br>
 
 if(left_bits <= 8)<br>
- begin  <br>                                                                                 //*Sending Slave Address*//
+begin                                                                                   //*Sending Slave Address*//<br>
 	alpha <= temp[7];<br>
 	temp <= temp<<1;<br>
    left_bits <= left_bits + 1;<br>
 end<br>
 
 else if(left_bits == 9)<br>
-begin <br>                                                                                  //*Receive ACK bit from Slave*//
+begin                                                                                   //*Receive ACK bit from Slave*//
 	direction <= 0;<br>
-	ack <= sda;
-	left_bits <= left_bits + 1;
-	end
+	ack <= sda;<br>
+	left_bits <= left_bits + 1;<br>
+end<br>
 
-else if(left_bits == 10)
-begin 
-	if(sda == 0)
-	begin	                                                       //*ACK = 1 Resend the Slave Address*//
-		left_bits <= 1;
-		direction <= 1;
-		temp <= temp_reserved;
-	end
-	else
-	begin					//*ACK = 0 Get Ready to send Register Address*//
-		direction <= 1;
-		alpha <= 0;
-		left_bits <= left_bits + 1;
-		end
-end
+else if(left_bits == 10)<br>
+begin <br>
+	if(sda == 0)<br>
+	begin	                                                       //*ACK = 1 Resend the Slave Address*//<br>
+		left_bits <= 1;<br>
+		direction <= 1;<br>
+		temp <= temp_reserved;<br>
+	end<br>
+	else<br>
+	begin					//*ACK = 0 Get Ready to send Register Address*//<br>
+		direction <= 1;<br>
+		alpha <= 0;<br>
+		left_bits <= left_bits + 1;<br>
+		end<br>
+end<br>
 
-else if(left_bits >=11 && left_bits <=17)
-   begin                                                                    //*Sending 7-bit Register Address*//
-          //if(left_bits <=17)begin
-		alpha <= reg_temp[6];
-		reg_temp <= reg_temp<<1;
-	//end
-	left_bits <= left_bits + 1;
-	end
+else if(left_bits >=11 && left_bits <=17)<br>
+   begin                                                                    //*Sending 7-bit Register Address*//<br>
+          //if(left_bits <=17)begin<br>
+		alpha <= reg_temp[6];<br>
+		reg_temp <= reg_temp<<1;<br>
+	//end<br>
+	left_bits <= left_bits + 1;<br>
+	end<br>
 
-else if (left_bits >= 18 && left_bits <= 28)
-begin                                                                //*ACK from Slave and 8 bit Data from Slave*//
-	direction <=0;
-	left_bits <= left_bits + 1;
-	end
+else if (left_bits >= 18 && left_bits <= 28)<br>
+begin                                                                //*ACK from Slave and 8 bit Data from Slave*//<br>
+	direction <=0;<br>
+	left_bits <= left_bits + 1;<br>
+	end<br>
 
-else if(left_bits == 29)
-begin                                                                   //*ACK from Master *//
-	direction <= 1;
-	alpha <= 1;
-	left_bits <= left_bits + 1;
-	end
+else if(left_bits == 29)<br>
+begin                                                                   //*ACK from Master *//<br>
+	direction <= 1;<br>
+	alpha <= 1;<br>
+	left_bits <= left_bits + 1;<br>
+	end<br>
 
-else if(left_bits == 30)
-begin
-	alpha <= 0;
-	left_bits <= left_bits + 1;
-	end
+else if(left_bits == 30)<br>
+begin<br>
+	alpha <= 0;<br>
+	left_bits <= left_bits + 1;<br>
+	end<br>
 
-else if(left_bits == 31)
-begin                                                                            //** STOP Condition **//
-	#2 alpha <= 1;
-	//a <= 0;
-	left_bits <= left_bits + 1;
-	end
+else if(left_bits == 31)<br>
+begin                                                                            //** STOP Condition **//<br>
+	#2 alpha <= 1;<br>
+	//a <= 0;<br>
+	left_bits <= left_bits + 1;<br>
+end<br>
 
-else if(left_bits == 32)
-begin                                                                            //** STOP Condition **//
-	a <= 0;
-	temp <= temp_reserved;
-	reg_temp <= register;
-	left_bits <= left_bits + 1;
-	end
-//left_bits <= left_bits + 1;
-end
-assign sda = direction?alpha:1'bZ;
+else if(left_bits == 32)<br>
+begin                                                                            //** STOP Condition **//<br>
+	a <= 0;<br>
+	temp <= temp_reserved;<br>
+	reg_temp <= register;<br>
+	left_bits <= left_bits + 1;<br>
+end<br>
+//left_bits <= left_bits + 1;<br>
+end<br>
+assign sda = direction?alpha:1'bZ;<br>
 
-SLAVE Sl1(sda,scl);
+SLAVE Sl1(sda,scl);<br>
 
-Endmodule
+Endmodule<br>
+
+## Part 3 :Test Fixture
+
+module test12c;<br>
+	// Inputs<br>
+	reg clk;<br>
+        // Outputs<br>
+	wire scl;<br>
+
+	// Bidirs<br>
+	wire sda;<br>
+
+	// Instantiate the Unit Under Test (UUT)<br>
+	Master uut (<br>
+		.sda(sda),<br> 
+		.scl(scl), <br>
+		.clk(clk)<br>
+	);<br>
+
+	initial begin<br>
+		// Initialize Inputs<br>
+		clk = 0;<br>
+
+	end<br>
+always #1 clk =( ~clk);<br>
+      
+endmodule<br>
+
 
